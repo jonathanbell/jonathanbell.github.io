@@ -41,10 +41,3 @@ All commands are run from the root of the project:
 ## Deploying
 
 Push and merge to `main`. GitHub actions handle the rest 😌.
-
-## TODOs
-
-- [x] Update resume content
-- [ ] Add "[uses](https://github.com/wesbos/awesome-uses/)" page
-- [ ] Add Markdown linting in pre-commit hook
-- [ ] Complete draft blog posts
