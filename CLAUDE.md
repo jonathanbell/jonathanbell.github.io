@@ -21,10 +21,6 @@ This is Jonathan Bell's personal website built with Astro, deployed at jonathanb
 - `npm run lint:fix` - Format code and apply safe lint fixes
 - `npm run astro check` - Run Astro's built-in type checking
 
-### Release/Versioning
-
-- `npm run release` - Interactive semantic version increment, changelog generation, and automated release
-
 ## Architecture & Structure
 
 ### Content Management

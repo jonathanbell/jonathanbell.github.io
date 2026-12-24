@@ -36,9 +36,7 @@ All commands are run from the root of the project:
 | `npm run astro <command>`        | Run [Astro CLI commands](https://docs.astro.build/en/reference/cli-reference/) like `astro add`, `astro check` |
 | `npm run astro --help`           | Get help using the Astro CLI                                                                                   |
 | `npm run lint:fix`               | Run Biome and fix any ugliness                                                                                 |
-| `npm run release`                | Interactive release workflow with version increment, changelog generation, and automated Git operations        |
 | `npm run commit:lint`            | Lint commits against `HEAD`                                                                                    |
-| `npm run changelog:create`       | Generate a new changelog for the project                                                                       |
 
 ## Deploying
 
