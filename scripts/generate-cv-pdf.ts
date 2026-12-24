@@ -1,7 +1,7 @@
-import { chromium } from "@playwright/test";
-import path from "path";
-import fs from "fs";
-import { spawn } from "child_process";
+import { chromium, type Browser } from "@playwright/test";
+import path from "node:path";
+import fs from "node:fs";
+import { spawn } from "node:child_process";
 
 /**
  * Generate a PDF from the built CV HTML page. This script should run after `npm
@@ -60,7 +60,7 @@ async function generateCvPdf() {
 
   console.log("Astro preview server started");
 
-  let browser;
+  let browser: Browser | undefined;
 
   try {
     // Launch headless Chromium

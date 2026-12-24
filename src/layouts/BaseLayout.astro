@@ -17,7 +17,7 @@ let pageTitle = "Jonathan Bell";
 let pageDescription = "Jonathan Bell, Software Developer";
 
 if (frontmatter?.title && frontmatter?.description) {
-  pageTitle = "Jonathan Bell - " + frontmatter.title;
+  pageTitle = `Jonathan Bell - ${frontmatter.title}`;
   pageDescription = frontmatter.description;
 } else if (title && description) {
   pageTitle = title;
@@ -250,6 +250,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     font-size: 0.9rem;
 
     @media (prefers-color-scheme: dark) {
+      /* biome-ignore lint/complexity/noImportantStyles: Shiki sets this inline. */
       background-color: #f9fdff !important;
     }
   }
@@ -355,6 +356,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     }
   }
 
+  /* biome-ignore-start lint/complexity/noImportantStyles: print must outrank scoped component styles. */
   @media print {
     * {
       color: #000 !important;
@@ -473,4 +475,5 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       margin: 1cm;
     }
   }
+  /* biome-ignore-end lint/complexity/noImportantStyles: end of print styles. */
 </style>

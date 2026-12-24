@@ -14,7 +14,7 @@ test("homepage has proper heading hierarchy", async ({ page }) => {
   for (let i = 0; i < headingCount; i++) {
     const heading = headings.nth(i);
     const tagName = await heading.evaluate((el) => el.tagName);
-    const level = parseInt(tagName.charAt(1));
+    const level = parseInt(tagName.charAt(1), 10);
     headingLevels.push(level);
   }
 
@@ -176,14 +176,14 @@ test("color contrast is sufficient", async ({ page }) => {
 
     if (colorMatch && bgColorMatch) {
       const textRgb = [
-        parseInt(colorMatch[1]),
-        parseInt(colorMatch[2]),
-        parseInt(colorMatch[3]),
+        parseInt(colorMatch[1], 10),
+        parseInt(colorMatch[2], 10),
+        parseInt(colorMatch[3], 10),
       ];
       const bgRgb = [
-        parseInt(bgColorMatch[1]),
-        parseInt(bgColorMatch[2]),
-        parseInt(bgColorMatch[3]),
+        parseInt(bgColorMatch[1], 10),
+        parseInt(bgColorMatch[2], 10),
+        parseInt(bgColorMatch[3], 10),
       ];
 
       // Simple contrast check.

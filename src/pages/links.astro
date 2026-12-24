@@ -70,6 +70,7 @@ const links: Link[] = [
           whitespace inside the textarea (when selected).
         -->
         <button
+          type="button"
           id="copy-wallet-addr-button"
           title="Click to copy Jonathan's ETH wallet address to the clipboard"
           aria-label="Click to copy Jonathan Bell's wallet address to your clipboard."
@@ -106,16 +107,16 @@ const links: Link[] = [
     <script>
       document
         .getElementById("copy-wallet-addr-button")
-        ?.addEventListener("click", function () {
+        ?.addEventListener("click", () => {
           navigator.clipboard
             .writeText("0xe67d3a1ebad4974b51C788CA565b23Cc26984dA3")
             .then(
-              function () {
+              () => {
                 alert(
                   "Jonathan Bell's Ethereum wallet address has been copied to your clipboard.",
                 );
               },
-              function () {
+              () => {
                 const errorMsg =
                   "ERROR: Wallet address NOT copied to clipboard! Error encountered while copying.";
                 console.error(errorMsg);

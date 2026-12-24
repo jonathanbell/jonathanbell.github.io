@@ -22,9 +22,9 @@ const sectionId = (): string => {
     <h2 class="screenreader-only">Links</h2>
   )}
   <ul
-    class={
-      sectionTitle !== "" ? "card-container" : "card-container--without-heading"
-    }
+    class={sectionTitle !== ""
+      ? "card-container"
+      : "card-container--without-heading"}
   >
     <slot />
   </ul>
@@ -80,9 +80,10 @@ const sectionId = (): string => {
       background-color: var(--colors-accent-deep-secondary);
     }
 
-    a,
-    a:hover {
-      color: white !important;
+    /* Override the tokens, as Card's scoped `color` rules outrank this one. */
+    a {
+      --colors-fg-base: white;
+      --colors-brand-base: white;
     }
   }
 

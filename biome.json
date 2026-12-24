@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!CHANGELOG.md", "!public"] },
+  "formatter": { "useEditorconfig": true },
+  "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } },
+  "assist": { "enabled": false },
+  "markdown": { "parser": { "frontmatter": true } },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true,
+      "indentScriptAndStyle": true,
+      "selfCloseVoidElements": "always"
+    }
+  }
+}

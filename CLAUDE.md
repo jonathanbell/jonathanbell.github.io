@@ -17,7 +17,8 @@ This is Jonathan Bell's personal website built with Astro, deployed at jonathanb
 
 ### Code Quality
 
-- `npm run prettier:fix` - Format code with Prettier
+- `npm run lint` - Check formatting and lint rules with Biome
+- `npm run lint:fix` - Format code and apply safe lint fixes
 - `npm run astro check` - Run Astro's built-in type checking
 
 ### Release/Versioning
@@ -70,7 +71,7 @@ Projects use schema validation requiring:
 
 ## Code Quality Tools
 
-- **Prettier**: Code formatting with Astro plugin support
+- **Biome**: Formatting and linting, including Astro (experimental) and Markdown
 - **Commitlint**: Enforces conventional commit messages
 - **Git hooks**: `.githooks/` (via `core.hooksPath`) for pre-commit quality checks
 

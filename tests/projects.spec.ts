@@ -41,7 +41,7 @@ test("project links are external and functional", async ({ page }) => {
     const card = projectCards.nth(i);
     const link = card.locator("a");
 
-    const href = await link.getAttribute("href");
+    const href = (await link.getAttribute("href")) ?? "";
     expect(href).toBeTruthy();
 
     // Should be external links (start with http/https).
@@ -49,7 +49,7 @@ test("project links are external and functional", async ({ page }) => {
 
     // Test that the link is reachable (basic connectivity test)
     try {
-      const response = await page.request.head(href!);
+      const response = await page.request.head(href);
       expect(response.status()).toBeLessThan(500);
     } catch {
       // If network request fails, at least ensure URL format is valid.

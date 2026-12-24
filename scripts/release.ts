@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 import { exec } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 
@@ -45,7 +45,7 @@ const writePackageJson = (packageJson: PackageJson): void => {
   try {
     fs.writeFileSync(
       PACKAGE_JSON_PATH,
-      JSON.stringify(packageJson, null, 2) + "\n",
+      `${JSON.stringify(packageJson, null, 2)}\n`,
       "utf8",
     );
   } catch (error) {

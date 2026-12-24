@@ -94,7 +94,7 @@ test("cv page has no broken internal links", async ({ page }) => {
     const href = await link.getAttribute("href");
 
     // Skip PDF link since it's generated separately
-    if (href && href.startsWith("/") && href !== "/cv.pdf") {
+    if (href?.startsWith("/") && href !== "/cv.pdf") {
       const response = await page.goto(href);
       expect(response?.status()).toBeLessThan(400);
 
