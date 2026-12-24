@@ -95,7 +95,7 @@ Builds the site and runs Playwright integration tests.
 
 ### lint-commits
 
-Validates commit messages using commitlint.
+Validates commit messages using `scripts/lint-commits.ts`.
 
 **Features:**
 

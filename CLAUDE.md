@@ -72,7 +72,7 @@ Projects use schema validation requiring:
 ## Code Quality Tools
 
 - **Biome**: Formatting and linting, including Astro (experimental) and Markdown
-- **Commitlint**: Enforces conventional commit messages
+- **Commit linting**: `scripts/lint-commits.ts` enforces conventional commit messages
 - **Git hooks**: `.githooks/` (via `core.hooksPath`) for pre-commit quality checks
 
 ## Git and Source Control
