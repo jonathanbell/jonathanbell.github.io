@@ -1,0 +1,10 @@
+{
+  "version": "0.2",
+  "dictionaryDefinitions": [],
+  "dictionaries": [],
+  "language": "en",
+  "words": ["eapply", "foto", "jonathanbell", "stripspace", "UNWRAPPABLE"],
+  "ignoreWords": [],
+  "import": [],
+  "ignorePaths": ["node_modules", "**/node_modules/**"]
+}
