@@ -36,7 +36,5 @@ export async function GET(context) {
     items,
     // (optional) inject custom xml
     customData: "<language>en</language>",
-    // Ensure proper XML declaration
-    xmlDeclaration: true,
   });
 }

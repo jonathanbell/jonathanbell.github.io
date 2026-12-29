@@ -10,7 +10,7 @@
     "cv:pdf": "node scripts/generate-cv-pdf.ts",
     "prepare": "git config core.hooksPath .githooks",
     "playwright:install": "npx playwright install",
-    "test": "astro build --silent && NODE_OPTIONS='--disable-warning=ExperimentalWarning' playwright test",
+    "test": "astro build --silent && playwright test",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "commit:lint": "node scripts/lint-commits.ts $(git rev-list --max-parents=0 HEAD)..HEAD"
