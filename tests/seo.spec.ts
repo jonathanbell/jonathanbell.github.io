@@ -141,3 +141,15 @@ test("all pages have required meta tags", async ({ page }) => {
     expect(title).toContain("Jonathan Bell");
   }
 });
+
+test("blog posts without a description keep their title", async ({ page }) => {
+  await page.goto("/blog/using-rsync-as-a-backup-and-deploy-method");
+
+  await expect(page).toHaveTitle(
+    "Using rsync as a Backup Method | Jonathan Bell",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Jonathan Bell, Software Developer",
+  );
+});

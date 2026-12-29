@@ -19,9 +19,9 @@ let pageDescription = "Jonathan Bell, Software Developer";
 if (frontmatter?.title && frontmatter?.description) {
   pageTitle = `Jonathan Bell - ${frontmatter.title}`;
   pageDescription = frontmatter.description;
-} else if (title && description) {
+} else if (title) {
   pageTitle = title;
-  pageDescription = description;
+  pageDescription = description || pageDescription;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
