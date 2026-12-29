@@ -1,17 +1,11 @@
 name: "Run Integration Tests"
 description: "Builds the site and runs Playwright integration tests"
-inputs:
-  working-directory:
-    description: "Working directory for the action"
-    required: false
-    default: "."
 
 runs:
   using: "composite"
   steps:
     - name: Build site
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: npm run build
 
     - name: Cache Playwright browsers
@@ -19,23 +13,20 @@ runs:
       id: playwright-cache
       with:
         path: ~/.cache/ms-playwright
-        key: ${{ runner.os }}-playwright-${{ hashFiles(format('{0}/**/package-lock.json', inputs.working-directory)) }}
+        key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
         restore-keys: |
           ${{ runner.os }}-playwright-
 
     - name: Install Playwright browsers
       if: steps.playwright-cache.outputs.cache-hit != 'true'
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: npx playwright install --with-deps
 
     - name: Install system dependencies for Playwright
       if: steps.playwright-cache.outputs.cache-hit == 'true'
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: npx playwright install-deps
 
     - name: Run Playwright tests
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: npx playwright test

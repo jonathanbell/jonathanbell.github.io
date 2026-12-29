@@ -75,13 +75,7 @@ This repository uses a modular GitHub Actions architecture with reusable composi
 
 ### setup-node
 
-Sets up Node.js environment with intelligent package manager detection and dependency caching.
-
-**Features:**
-
-- Detects npm, yarn, or pnpm automatically
-- Caches dependencies for faster builds
-- Configurable Node.js version
+Sets up Node.js, restores the npm cache and runs `npm ci`.
 
 ### run-tests
 
@@ -91,7 +85,6 @@ Builds the site and runs Playwright integration tests.
 
 - Caches Playwright browsers
 - Handles browser installation intelligently
-- Configurable timeout
 
 ### lint-commits
 
@@ -100,7 +93,7 @@ Validates commit messages using `scripts/lint-commits.ts`.
 **Features:**
 
 - Handles both PR and push events
-- Skips validation for Dependabot by default
+- Skips validation for Dependabot
 - Uses conventional commit format
 
 ### build-site
@@ -111,7 +104,6 @@ Builds the Astro static site for deployment.
 
 - Configures GitHub Pages settings
 - Uploads build artifacts
-- Supports custom site URL and base path
 
 ### deploy-pages
 

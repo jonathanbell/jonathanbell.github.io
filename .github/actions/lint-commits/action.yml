@@ -1,39 +1,18 @@
 name: "Lint Commit Messages"
 description: "Validates commit messages using scripts/lint-commits.ts"
-inputs:
-  working-directory:
-    description: "Working directory for the action"
-    required: false
-    default: "."
-  skip-for-dependabot:
-    description: "Skip commitlint for Dependabot PRs"
-    required: false
-    default: "true"
 
 runs:
   using: "composite"
   steps:
-    - name: Check if should skip
-      id: should-skip
-      shell: bash
-      run: |
-        if [[ "${{ inputs.skip-for-dependabot }}" == "true" && "${{ github.actor }}" == "dependabot[bot]" ]]; then
-          echo "skip=true" >> $GITHUB_OUTPUT
-        else
-          echo "skip=false" >> $GITHUB_OUTPUT
-        fi
-
     - name: Lint commit messages for PR
-      if: steps.should-skip.outputs.skip != 'true' && github.event_name == 'pull_request'
+      if: github.actor != 'dependabot[bot]' && github.event_name == 'pull_request'
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: |
         node scripts/lint-commits.ts \
           ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
 
     - name: Lint commit message for push
-      if: steps.should-skip.outputs.skip != 'true' && github.event_name == 'push'
+      if: github.actor != 'dependabot[bot]' && github.event_name == 'push'
       shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: |
         node scripts/lint-commits.ts HEAD~1..HEAD
