@@ -8,9 +8,9 @@
       "type": "node-terminal"
     },
     {
-      "name": "Open project in MS Edge",
+      "name": "Open project in browser",
       "request": "launch",
-      "type": "vscode-edge-devtools.debug",
+      "type": "editor-browser",
       "url": "http://localhost:4321/"
     }
   ]
