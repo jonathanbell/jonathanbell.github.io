@@ -19,7 +19,7 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource/ubuntu-sans": "^5.2.10",
+    "@fontsource/ubuntu-sans": "^6.0.0",
     "astro": "^7.2.4"
   },
   "engines": {
