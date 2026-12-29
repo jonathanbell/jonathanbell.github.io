@@ -25,6 +25,7 @@ if (frontmatter?.title && frontmatter?.description) {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const isCv = Astro.url.pathname.startsWith("/cv");
 ---
 
 <!doctype html>
@@ -70,10 +71,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <SiteHeader />
-    <article class="content" id="main">
+    <article
+      class="content"
+      id="main"
+      style={isCv ? "margin-bottom: 2rem" : undefined}
+    >
       <slot />
     </article>
-    <SiteFooter />
+    {!isCv && <SiteFooter />}
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         if (window.location.href === "https://jonathanbell.github.io/") {
@@ -83,15 +88,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
             "%cOoh, boy, you looking like you like what you see\nWon't you come over and check up on it?\nI'ma let you work up on it\nLadies, let 'em check up on it\nWatch it while he check up on it\nDip it, pop it, twerk it, stop it\nCheck on me tonight",
             "color: white; text-shadow: #FC0 1px 0 10px; font-weight: bold; background-position: 0%; background: linear-gradient(345deg, #e14725 -1.13%, #eea508 15.22%, #fbff0e 32.09%, #2d8218 53.97%, #2f1eed 67.94%, #db2272 85.34%, #9b0ac3 99.57%);",
           );
-        }
-
-        if (window.location.href.includes("/cv")) {
-          const main = document.getElementById("main");
-          const footer = document.getElementById("footer");
-          if (main && footer) {
-            footer.style.display = "none";
-            main.style.marginBottom = "2rem";
-          }
         }
       });
     </script>
