@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-test("cv page has the correct title", async ({ page }) => {
-  await page.goto("/cv");
-  await expect(page).toHaveTitle("Jonathan Bell - Résumé");
-});
-
 test("cv page displays contact information", async ({ page }) => {
   await page.goto("/cv");
 

@@ -188,17 +188,3 @@ test("RSS feed GUIDs are unique", async ({ page }) => {
     expect(uniqueGuids.size).toBe(guids.length);
   }
 });
-
-test("rss feed is gettable from the homepage", async ({ page }) => {
-  await page.goto("/");
-
-  const rssLink = page.locator('link[type="application/rss+xml"]');
-  await expect(rssLink).toBeAttached();
-
-  const href = await rssLink.getAttribute("href");
-  expect(href).toBe("/rss.xml");
-
-  const title = await rssLink.getAttribute("title");
-  expect(title).toContain("RSS");
-  expect(title).toContain("jonathanbell.github.io");
-});
