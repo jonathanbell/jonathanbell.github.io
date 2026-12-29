@@ -3,21 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CardSection from "../../components/CardSection.astro";
 import Card from "../../components/Card.astro";
 import Blogroll from "../../components/Blogroll.astro";
-import type { MarkdownInstance } from "astro";
+import { publishedPosts } from "../../posts";
 
-const postsData: MarkdownInstance<{
-  title: string;
-  description: string | null;
-  publishDate: string;
-}>[] = Object.values(import.meta.glob("./*.md", { eager: true }));
-const posts = postsData
-  .filter((post) => !post.frontmatter.title.includes("DRAFT"))
-  .sort((a, b) => {
-    return (
-      +new Date(b.frontmatter.publishDate) -
-      +new Date(a.frontmatter.publishDate)
-    );
-  });
+const posts = publishedPosts(import.meta.glob("./*.md", { eager: true }));
 ---
 
 <BaseLayout

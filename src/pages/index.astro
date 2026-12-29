@@ -5,7 +5,7 @@ import CardSection from "../components/CardSection.astro";
 import Card from "../components/Card.astro";
 
 import { getCollection } from "astro:content";
-import type { MarkdownInstance } from "astro";
+import { publishedPosts } from "../posts";
 
 const projectsCollection = await getCollection("projects");
 const projects = projectsCollection.map((project) => {
@@ -17,15 +17,8 @@ const projects = projectsCollection.map((project) => {
   };
 });
 
-// https://docs.astro.build/en/reference/api-reference/#markdown-files
-const postsData: MarkdownInstance<{
-  title: string;
-  description: string | null;
-  publishDate: string;
-}>[] = Object.values(import.meta.glob("./blog/*.md", { eager: true }));
-
-const posts = postsData
-  .filter((post) => !post.frontmatter.title.includes("DRAFT"))
+const posts = publishedPosts(import.meta.glob("./blog/*.md", { eager: true }))
+  .slice(0, 6)
   .map((post) => {
     return {
       heading: post.frontmatter.title,
@@ -33,12 +26,7 @@ const posts = postsData
       link: post.url || "",
       publishDate: post.frontmatter.publishDate,
     };
-  })
-  .sort((a, b) => {
-    // https://stackoverflow.com/a/43589315/1171790
-    return +new Date(b.publishDate) - +new Date(a.publishDate);
-  })
-  .slice(0, 6);
+  });
 ---
 
 <BaseLayout

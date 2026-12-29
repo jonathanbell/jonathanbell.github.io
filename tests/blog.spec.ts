@@ -18,3 +18,15 @@ test("the footer is on the main blog page", async ({ page }) => {
   const siteFooter = await page.$('[data-testid="site-footer"]');
   expect(siteFooter).toBeTruthy();
 });
+
+test("posts are listed newest first", async ({ page }) => {
+  for (const path of ["/", "/blog"]) {
+    await page.goto(path);
+    const dates = await page
+      .locator("time")
+      .evaluateAll((times) => times.map((t) => t.getAttribute("datetime")));
+
+    expect(dates.length).toBeGreaterThan(1);
+    expect(dates).toEqual([...dates].sort().reverse());
+  }
+});
