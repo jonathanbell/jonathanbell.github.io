@@ -21,9 +21,11 @@ async function generateCvPdf() {
   console.log("🚀 Generating PDF from CV page...");
   console.log("📄 Starting Astro preview server...");
 
+  // Without `--ignore-lock`, Astro backgrounds `preview` when run by an AI
+  // agent, and the kill below misses it.
   const astroPreviewServer = spawn(
     "npx",
-    ["astro", "preview", "--host", "127.0.0.1"],
+    ["astro", "preview", "--host", "127.0.0.1", "--ignore-lock"],
     {
       stdio: "pipe",
     },
