@@ -216,11 +216,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     max-width: 100%;
   }
 
-  /* Hide empty p tags, which some CMSs (cough, WordPress) emit. */
-  p:empty {
-    display: none;
-  }
-
   a {
     text-decoration: none;
     color: var(--colors-brand-base);
@@ -418,10 +413,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
         margin-top: 1.5rem;
       }
 
-      & > footer {
-        display: none !important;
-      }
-
       li {
         margin-bottom: 0.25rem;
 
@@ -453,11 +444,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 
     details > summary {
       padding-left: 0 !important;
-    }
-
-    a[href^="#"]:after,
-    a[href^="javascript:"]:after {
-      content: "";
     }
 
     pre,

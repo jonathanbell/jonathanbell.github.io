@@ -19,12 +19,6 @@ async function generateCvPdf() {
     process.exit(1);
   }
 
-  if (!fs.existsSync(distDir)) {
-    console.error("❌ Error: dist directory not found:", distDir);
-    console.error("Please run 'npm run build' first.");
-    process.exit(1);
-  }
-
   console.log("🚀 Generating PDF from CV page...");
   console.log("📄 Starting Astro preview server...");
 
