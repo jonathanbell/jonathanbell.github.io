@@ -25,16 +25,10 @@ export async function GET(context) {
   );
 
   return rss({
-    // `<title>` field in output xml
     title: "Jonathan Bell, Software Developer",
-    // `<description>` field in output xml
     description: "Jonathan Bell, software developer & photographer from Canada",
-    // Pull in your projects "site"
-    // https://docs.astro.build/en/reference/api-reference/#contextsite
     site: context.site,
-    // Array of `<item>`s in output xml
     items,
-    // (optional) inject custom xml
     customData: "<language>en</language>",
   });
 }

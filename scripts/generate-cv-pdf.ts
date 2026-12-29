@@ -12,7 +12,6 @@ async function generateCvPdf() {
   const cvHtmlPath = path.join(distDir, "cv", "index.html");
   const pdfOutputPath = path.join(distDir, "cv.pdf");
 
-  // Check if the built HTML exists
   if (!fs.existsSync(cvHtmlPath)) {
     console.error("❌ Error: CV HTML not found at:", cvHtmlPath);
     console.error("Please run 'npm run build' first to generate the HTML.");
@@ -30,7 +29,6 @@ async function generateCvPdf() {
     },
   );
 
-  // Wait for server to be ready
   await new Promise<void>((resolve, reject) => {
     const timeout = setTimeout(() => {
       reject(new Error("Astro preview server failed to start"));
@@ -57,13 +55,11 @@ async function generateCvPdf() {
   let browser: Browser | undefined;
 
   try {
-    // Launch headless Chromium
     browser = await chromium.launch();
     const page = await browser.newPage();
 
     await page.goto("http://127.0.0.1:4321/cv/", { waitUntil: "networkidle" });
 
-    // Emulate print media
     await page.emulateMedia({ media: "print" });
 
     await page.pdf({
@@ -83,10 +79,8 @@ async function generateCvPdf() {
 
     await browser.close();
 
-    // Stop Astro preview server
     astroPreviewServer.kill("SIGTERM");
 
-    // Wait for server to fully terminate
     await new Promise<void>((resolve) => {
       astroPreviewServer.on("exit", () => {
         resolve();
@@ -100,7 +94,6 @@ async function generateCvPdf() {
 
     console.log("Astro preview server stopped");
 
-    // Verify PDF was created and get file size
     if (fs.existsSync(pdfOutputPath)) {
       const stats = fs.statSync(pdfOutputPath);
       const fileSizeKB = Math.round(stats.size / 1024);

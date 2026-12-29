@@ -13,8 +13,6 @@ const projects = defineCollection({
   }),
 });
 
-// Expose your defined collection to Astro
-// with the `collections` export
 export const collections = {
   projects,
 };

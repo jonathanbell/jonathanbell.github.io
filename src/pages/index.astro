@@ -38,7 +38,6 @@ const posts = postsData
     // https://stackoverflow.com/a/43589315/1171790
     return +new Date(b.publishDate) - +new Date(a.publishDate);
   })
-  // Limit to 6 posts
   .slice(0, 6);
 ---
 
