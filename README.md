@@ -29,7 +29,7 @@ All commands are run from the root of the project:
 | Command                          | Action                                                                                                         |
 | :------------------------------- | :------------------------------------------------------------------------------------------------------------- |
 | `npm install`                    | Install dependencies                                                                                           |
-| `npm run dev`<br>`npm run start` | Compile the project and start the local dev server at `localhost:3000`                                         |
+| `npm run dev`<br>`npm run start` | Compile the project and start the local dev server at `localhost:4321`                                         |
 | `npm run test`                   | Run tests                                                                                                      |
 | `npm run build`                  | Build your production site to `./dist/`                                                                        |
 | `npm run preview`                | Preview your build locally (useful when checking a deploy)                                                     |

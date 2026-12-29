@@ -10,7 +10,7 @@ This is Jonathan Bell's personal website built with Astro, deployed at jonathanb
 
 ### Development
 
-- `npm run dev` or `npm run start` - Start local development server at localhost:3000
+- `npm run dev` or `npm run start` - Start local development server at localhost:4321
 - `npm run build` - Build production site to ./dist/ (includes Astro type checking)
 - `npm run preview` - Preview production build locally at localhost:4321
 - `npm run test` - Run Playwright tests (builds first, then runs tests against preview server)
