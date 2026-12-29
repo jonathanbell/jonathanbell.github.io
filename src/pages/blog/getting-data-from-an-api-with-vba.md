@@ -7,7 +7,7 @@ layout: ../../layouts/Post.astro
 
 ## Getting Data from a 3rd Party API with VBA
 
-The other day I had to use VBA in order to retrive data from the [stockwatch.com](https://www.stockwatch.com) API. StockWatch offers [a fairly extensive stock API](https://www.stockwatch.com/Quote/Webquery.aspx) with a daily changing API key. StockWatch allows up to 100 stocks to be queried via a single query string in each call.
+The other day I had to use VBA in order to retrieve data from the [stockwatch.com](https://www.stockwatch.com) API. StockWatch offers [a fairly extensive stock API](https://www.stockwatch.com/Quote/Webquery.aspx) with a daily changing API key. StockWatch allows up to 100 stocks to be queried via a single query string in each call.
 
 `getStockDataString()` takes: an array of strings which represent each stock symbol, the market or "region" where the symbols are located, and the daily API/authorization key (provided to you by StockWatch).
 
@@ -21,7 +21,7 @@ The StockWatch API returns each stock on each line of the response and each requ
 0.48,555772,22531200,20180913
 ```
 
-So we will need to parse each line of the response and for each line, print each value (seperated by a comma) onto the current active sheet in Excel, starting at the top left.
+So we will need to parse each line of the response and for each line, print each value (separated by a comma) onto the current active sheet in Excel, starting at the top left.
 
 ```vb
 Sub getStockDataString(stockSymbols() As Variant, region As String, authCode As String)

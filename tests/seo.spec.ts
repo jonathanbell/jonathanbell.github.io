@@ -72,7 +72,7 @@ test("cv page has proper seo meta tags", async ({ page }) => {
   const metaDescription = page.locator('meta[name="description"]');
   await expect(metaDescription).toHaveAttribute(
     "content",
-    "The personal online curriculum vitea of Jonathan Bell",
+    "The personal online curriculum vitae of Jonathan Bell",
   );
 });
 

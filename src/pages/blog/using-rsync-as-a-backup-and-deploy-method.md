@@ -7,7 +7,7 @@ layout: ../../layouts/Post.astro
 
 ## Using `rsync` as a Backup Method
 
-I like [`rsync`](https://rsync.samba.org/). It's an amazing little Unix utility that allows the user to sync files across two drives/folder structures. I use it personally for backuping up photos and other important documents to a mounted USB drive on my personal laptop. I then (periodically) update the drive by running my `rsync` script.
+I like [`rsync`](https://rsync.samba.org/). It's an amazing little Unix utility that allows the user to sync files across two drives/folder structures. I use it personally for backing up photos and other important documents to a mounted USB drive on my personal laptop. I then (periodically) update the drive by running my `rsync` script.
 
 Here is an example script. This script runs a backup on [Dropbox](https://www.dropbox.com) `Code`, `Documents`, `Sites` and `Photos` directories but you of course could set the path to whatever you'd like to backup. I'm also using the `//localhost/c$/Users/$(whoami)` path since I am on Windows using [Git Bash](https://superuser.com/questions/1053633/what-is-git-bash-for-windows-anyway) so you'll probably want to change that too.
 
