@@ -7,26 +7,11 @@ import Card from "../components/Card.astro";
 import { getCollection } from "astro:content";
 import { publishedPosts } from "../posts";
 
-const projectsCollection = await getCollection("projects");
-const projects = projectsCollection.map((project) => {
-  return {
-    heading: project.data.name.trim(),
-    body: (project.body ?? "").trim(),
-    link: project.data.link || "",
-    emoji: project.data.emoji,
-  };
-});
+const projects = await getCollection("projects");
 
-const posts = publishedPosts(import.meta.glob("./blog/*.md", { eager: true }))
-  .slice(0, 6)
-  .map((post) => {
-    return {
-      heading: post.frontmatter.title,
-      body: post.frontmatter.description,
-      link: post.url || "",
-      publishDate: post.frontmatter.publishDate,
-    };
-  });
+const posts = publishedPosts(
+  import.meta.glob("./blog/*.md", { eager: true }),
+).slice(0, 6);
 ---
 
 <BaseLayout
@@ -38,10 +23,10 @@ const posts = publishedPosts(import.meta.glob("./blog/*.md", { eager: true }))
   <CardSection sectionTitle="Projects">
     {projects.map((project) => (
       <Card
-        heading={project.heading}
-        body={project.body}
-        link={project.link}
-        emoji={project.emoji}
+        heading={project.data.name}
+        body={(project.body ?? "").trim()}
+        link={project.data.link}
+        emoji={project.data.emoji}
         testId="card--project-item"
       />
     ))}
@@ -50,10 +35,10 @@ const posts = publishedPosts(import.meta.glob("./blog/*.md", { eager: true }))
   <CardSection sectionTitle="Writing">
     {posts.map((post) => (
       <Card
-        heading={post.heading}
-        body={post.body ?? ""}
-        publishDate={post.publishDate}
-        link={post.link}
+        heading={post.frontmatter.title}
+        body={post.frontmatter.description ?? ""}
+        publishDate={post.frontmatter.publishDate}
+        link={post.url || ""}
         testId="card--post-item"
       />
     ))}
