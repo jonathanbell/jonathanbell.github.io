@@ -17,13 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
-      - name: Fetch PR metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-          skip-commit-verification: true
-
       - name: Auto-approve Dependabot PR
         run: gh pr review --approve "$PR_URL"
         env:
@@ -37,13 +30,6 @@ jobs:
     timeout-minutes: 5
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     steps:
-      - name: Fetch PR metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-          skip-commit-verification: true
-
       - name: Enable auto-merge for Dependabot PR
         run: gh pr merge --auto --squash --delete-branch "$PR_URL"
         env:

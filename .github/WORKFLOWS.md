@@ -67,7 +67,6 @@ This repository uses a modular GitHub Actions architecture with reusable composi
 
 **Features:**
 
-- Uses Dependabot metadata action for enhanced PR information
 - Auto-merges only after CI checks pass
 - Deletes branch after merge
 
