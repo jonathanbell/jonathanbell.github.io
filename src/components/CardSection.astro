@@ -5,27 +5,12 @@ interface Props {
 
 const { sectionTitle } = Astro.props;
 
-let id = 0;
-
-const sectionId = (): string => {
-  if (sectionTitle === "") {
-    return `section-${id++}`;
-  }
-  return sectionTitle.toLowerCase().replace(/\s/g, "-");
-};
+const sectionId = sectionTitle.toLowerCase().replace(/\s/g, "-");
 ---
 
-<section id={sectionId()} data-testid={`card-section--${sectionId()}`}>
-  {sectionTitle !== "" ? (
-    <h2 class="section-header">{sectionTitle}</h2>
-  ) : (
-    <h2 class="screenreader-only">Links</h2>
-  )}
-  <ul
-    class={sectionTitle !== ""
-      ? "card-container"
-      : "card-container--without-heading"}
-  >
+<section id={sectionId} data-testid={`card-section--${sectionId}`}>
+  <h2 class="section-header">{sectionTitle}</h2>
+  <ul class="card-container">
     <slot />
   </ul>
 </section>
@@ -62,10 +47,6 @@ const sectionId = (): string => {
     @media (min-width: 1024px) {
       grid-template-columns: 1fr 1fr 1fr;
     }
-  }
-
-  .card-container--without-heading {
-    margin-top: 4rem;
   }
 </style>
 
