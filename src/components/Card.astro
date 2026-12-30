@@ -1,4 +1,6 @@
 ---
+import { formatDate } from "../posts";
+
 interface Props {
   heading: string;
   body: string;
@@ -10,17 +12,7 @@ interface Props {
 
 const { heading, body, publishDate, link, emoji, testId } = Astro.props;
 
-const dateUsLong = publishDate
-  ? new Date(publishDate).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    })
-  : "";
-
-const dateDateTime = publishDate
-  ? new Date(publishDate).toISOString().slice(0, 10)
-  : "";
+const date = publishDate ? formatDate(publishDate) : undefined;
 ---
 
 <li class="link-card" data-testid={testId || "link-card"}>
@@ -38,11 +30,7 @@ const dateDateTime = publishDate
       )}
     </h3>
     <div class="card__meta">
-      {publishDate ? (
-        <time datetime={dateDateTime}>{dateUsLong}</time>
-      ) : (
-        <div />
-      )}
+      {date ? <time datetime={date.iso}>{date.long}</time> : <div />}
       {body !== "" ? <p>{body}</p> : <div />}
     </div>
   </a>

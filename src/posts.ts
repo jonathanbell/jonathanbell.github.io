@@ -18,3 +18,16 @@ export const publishedPosts = (files: Record<string, Post>): Post[] =>
         +new Date(b.frontmatter.publishDate) -
         +new Date(a.frontmatter.publishDate),
     );
+
+export const formatDate = (publishDate: string) => {
+  const date = new Date(publishDate);
+
+  return {
+    iso: date.toISOString().slice(0, 10),
+    long: date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+  };
+};
