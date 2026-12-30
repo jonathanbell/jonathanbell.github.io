@@ -96,26 +96,20 @@ async function generateCvPdf() {
 
     console.log("Astro preview server stopped");
 
-    if (fs.existsSync(pdfOutputPath)) {
-      const stats = fs.statSync(pdfOutputPath);
-      const fileSizeKB = Math.round(stats.size / 1024);
-      const fileSizeMB = (stats.size / (1024 * 1024)).toFixed(2);
+    const stats = fs.statSync(pdfOutputPath);
+    const fileSizeKB = Math.round(stats.size / 1024);
+    const fileSizeMB = (stats.size / (1024 * 1024)).toFixed(2);
 
-      console.log("✅ PDF generated successfully!");
-      console.log("📍 Location:", pdfOutputPath);
+    console.log("✅ PDF generated successfully!");
+    console.log("📍 Location:", pdfOutputPath);
 
-      if (fileSizeKB < 1024) {
-        console.log(`Size: ${fileSizeKB} KB`);
-      } else {
-        console.log(`Size: ${fileSizeMB} MB`);
-      }
-
-      process.exit(0);
+    if (fileSizeKB < 1024) {
+      console.log(`Size: ${fileSizeKB} KB`);
     } else {
-      console.error("❌ Error: PDF was not created");
-      astroPreviewServer.kill("SIGKILL");
-      process.exit(1);
+      console.log(`Size: ${fileSizeMB} MB`);
     }
+
+    process.exit(0);
   } catch (error) {
     if (browser) {
       await browser.close();
