@@ -51,7 +51,7 @@ jobs:
     steps:
       - name: Check CI status
         run: |
-          if [[ "${{ needs.commitlint.result }}" == "failure" || "${{ needs.test.result }}" == "failure" ]]; then
+          if [[ "${{ needs.commitlint.result }}" != "success" || "${{ needs.test.result }}" != "success" ]]; then
             echo "CI checks failed"
             exit 1
           fi
