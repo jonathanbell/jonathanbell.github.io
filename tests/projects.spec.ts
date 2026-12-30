@@ -96,7 +96,6 @@ test("project cards maintain consistent layout", async ({ page }) => {
   const projectCount = await projectCards.count();
 
   if (projectCount > 1) {
-    // Get dimensions of first card.
     const firstCard = projectCards.first();
     const firstCardBox = await firstCard.boundingBox();
 
@@ -109,7 +108,6 @@ test("project cards maintain consistent layout", async ({ page }) => {
         const widthDiff = Math.abs(firstCardBox.width - cardBox.width);
         expect(widthDiff).toBeLessThan(1); // Do not allow for any variation in width.
 
-        // Cards should have some minimum dimensions.
         expect(cardBox.width).toBeGreaterThan(100);
         expect(cardBox.height).toBeGreaterThan(50);
       }

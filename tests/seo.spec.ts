@@ -130,12 +130,10 @@ test("all pages have required meta tags", async ({ page }) => {
   for (const pagePath of pages) {
     await page.goto(pagePath);
 
-    // Every page should have these basic meta tags.
     await expect(page.locator("meta[charset]")).toBeAttached();
     await expect(page.locator('meta[name="viewport"]')).toBeAttached();
     await expect(page.locator('meta[name="description"]')).toBeAttached();
 
-    // Every page should have a title.
     const title = await page.title();
     expect(title.length).toBeGreaterThan(0);
     expect(title).toContain("Jonathan Bell");

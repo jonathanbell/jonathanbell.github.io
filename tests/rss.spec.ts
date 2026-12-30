@@ -86,7 +86,6 @@ test("RSS feed content is properly escaped", async ({ page }) => {
     if (descriptionMatches) {
       for (const desc of descriptionMatches) {
         const descContent = desc.replace(/<\/?description>/g, "");
-        // Should not contain unescaped HTML tags
         expect(descContent).not.toMatch(/<(?!\/?description)[^>]*>/);
       }
     }
@@ -155,7 +154,6 @@ test("RSS feed items have required elements", async ({ page }) => {
 
   if (itemMatches && itemMatches.length > 0) {
     for (const item of itemMatches.slice(0, 3)) {
-      // Each item should have required elements.
       expect(item).toMatch(/<title>.*<\/title>/);
       expect(item).toMatch(/<link>.*<\/link>/);
       expect(item).toMatch(/<description>.*<\/description>/);

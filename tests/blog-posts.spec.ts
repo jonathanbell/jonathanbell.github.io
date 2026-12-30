@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 
 test("individual blog post pages render correctly", async ({ page }) => {
-  // Test a specific blog post.
   await page.goto("/blog/getting-data-from-an-api-with-vba");
 
   await expect(page).toHaveTitle(
@@ -137,7 +136,6 @@ test("blog post layout consistency", async ({ page }) => {
   for (const postUrl of blogPosts) {
     await page.goto(postUrl);
 
-    // Each post should have consistent layout elements.
     await expect(page.locator("article.content")).toBeVisible();
     await expect(page.getByRole("time")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
