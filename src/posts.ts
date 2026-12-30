@@ -28,6 +28,7 @@ export const formatDate = (publishDate: string) => {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC", // Publish dates parse as midnight UTC.
     }),
   };
 };

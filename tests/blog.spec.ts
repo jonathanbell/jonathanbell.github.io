@@ -30,3 +30,19 @@ test("posts are listed newest first", async ({ page }) => {
     expect(dates).toEqual([...dates].sort().reverse());
   }
 });
+
+test("the shown date matches the publish date", async ({ page }) => {
+  for (const path of ["/blog", "/blog/connect-php-to-ldap"]) {
+    await page.goto(path);
+    const times = await page.locator("time").all();
+    expect(times.length).toBeGreaterThan(0);
+
+    for (const time of times) {
+      const shown = await time.textContent();
+      const published = await time.getAttribute("datetime");
+      expect(new Date(`${shown} UTC`).toISOString().slice(0, 10)).toBe(
+        published,
+      );
+    }
+  }
+});
