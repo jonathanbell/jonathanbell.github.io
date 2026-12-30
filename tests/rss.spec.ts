@@ -1,8 +1,10 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+const fetchFeed = async (page: Page): Promise<string> =>
+  (await page.request.get("/rss.xml")).text();
 
 test("rss feed validates against RSS 2.0 specification", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   // Should have required RSS 2.0 elements.
   expect(content).toMatch(/<rss version="2\.0"/);
@@ -26,8 +28,7 @@ test("rss feed validates against RSS 2.0 specification", async ({ page }) => {
 });
 
 test("rss feed has proper channel information", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   expect(content).toMatch(/<title>.*Jonathan Bell.*<\/title>/);
   expect(content).toMatch(/<link>.*jonathanbell\.github\.io.*<\/link>/);
@@ -36,8 +37,7 @@ test("rss feed has proper channel information", async ({ page }) => {
 });
 
 test("rss feed contains blog posts", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   expect(content).toContain("<item>");
   expect(content).toContain("</item>");
@@ -51,8 +51,7 @@ test("rss feed contains blog posts", async ({ page }) => {
 });
 
 test("RSS feed dates are properly formatted", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   const pubDateMatches = content.match(/<pubDate>(.*?)<\/pubDate>/g);
   expect(pubDateMatches?.length).toBeGreaterThan(0);
@@ -72,8 +71,7 @@ test("RSS feed dates are properly formatted", async ({ page }) => {
 });
 
 test("RSS feed content is properly escaped", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   expect(content).not.toMatch(/<title>[^<]*<(?!\/title>)[^>]*>/); // No HTML tags inside titles
 
@@ -93,8 +91,7 @@ test("RSS feed content is properly escaped", async ({ page }) => {
 });
 
 test("rss feed links are absolute URLs", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   const linkMatches = content.match(/<link>(.*?)<\/link>/g);
 
@@ -121,8 +118,7 @@ test("rss feed links are absolute URLs", async ({ page }) => {
 });
 
 test("rss feed includes recent posts only", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   const pubDateMatches = content.match(/<pubDate>(.*?)<\/pubDate>/g);
 
@@ -140,15 +136,13 @@ test("rss feed includes recent posts only", async ({ page }) => {
 });
 
 test("rss feed excludes DRAFT posts", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   expect(content.toUpperCase()).not.toContain("DRAFT");
 });
 
 test("RSS feed items have required elements", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   const itemMatches = content.match(/<item>(.*?)<\/item>/gs);
 
@@ -164,8 +158,7 @@ test("RSS feed items have required elements", async ({ page }) => {
 });
 
 test("RSS feed GUIDs are unique", async ({ page }) => {
-  const response = await page.request.get("/rss.xml");
-  const content = await response.text();
+  const content = await fetchFeed(page);
 
   const guidMatches = content.match(/<guid.*?>(.*?)<\/guid>/g);
 
