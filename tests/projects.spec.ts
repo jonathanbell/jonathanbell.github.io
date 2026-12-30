@@ -42,14 +42,9 @@ test("project links are external and functional", async ({ page }) => {
     // Should be external links (start with http/https).
     expect(href).toMatch(/^https?:\/\//);
 
-    // Test that the link is reachable (basic connectivity test)
-    try {
-      const response = await page.request.head(href);
-      expect(response.status()).toBeLessThan(500);
-    } catch {
-      // If network request fails, at least ensure URL format is valid.
-      expect(href).toMatch(/^https?:\/\/[^\s/$.?#].[^\s]*$/);
-    }
+    // A failed request is fine, so that the tests can run offline.
+    const response = await page.request.head(href).catch(() => null);
+    if (response) expect(response.status()).toBeLessThan(500);
   }
 });
 

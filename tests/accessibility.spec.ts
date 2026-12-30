@@ -79,34 +79,18 @@ test("navigation is keyboard accessible", async ({ page, browserName }) => {
 test("interactive elements have focus indicators", async ({ page }) => {
   await page.goto("/");
 
-  const interactiveElements = page.locator(
-    'a, button, [tabindex]:not([tabindex="-1"])',
-  );
+  const interactiveElements = page
+    .locator('a, button, [tabindex]:not([tabindex="-1"])')
+    .filter({ visible: true });
   const elementCount = await interactiveElements.count();
+  expect(elementCount).toBeGreaterThan(0);
 
   for (let i = 0; i < Math.min(elementCount, 10); i++) {
     const element = interactiveElements.nth(i);
 
     await element.focus();
 
-    // Check that focus is visible (has outline, border, or background change).
-    const focusStyles = await element.evaluate((el) => {
-      const styles = window.getComputedStyle(el, ":focus");
-      return {
-        outline: styles.outline,
-        outlineWidth: styles.outlineWidth,
-        boxShadow: styles.boxShadow,
-        borderColor: styles.borderColor,
-      };
-    });
-
-    const hasFocusIndicator =
-      focusStyles.outline !== "none" ||
-      focusStyles.outlineWidth !== "0px" ||
-      focusStyles.boxShadow !== "none" ||
-      focusStyles.borderColor !== "rgba(0, 0, 0, 0)";
-
-    expect(hasFocusIndicator).toBeTruthy();
+    await expect(element).not.toHaveCSS("outline-style", "none");
   }
 });
 
