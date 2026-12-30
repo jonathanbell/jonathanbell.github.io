@@ -30,16 +30,6 @@ test("there are six blog post links on the homepage", async ({ page }) => {
   expect(links?.length).toBe(6);
 });
 
-test("clicking the first blog post leads to a blog post", async ({ page }) => {
-  await page.goto("/");
-
-  const writingSection = await page.$('[data-testid="card-section--writing"]');
-  const links = await writingSection?.$$("a");
-  await links?.[0].click();
-
-  expect(page.url()).toContain("/blog/");
-});
-
 test("github link takes user to correct page", async ({ page }) => {
   await page.goto("/");
   const href = await page

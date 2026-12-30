@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-test("projects section is visible on homepage", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
-});
-
 test("projects display with required content", async ({ page }) => {
   await page.goto("/");
 

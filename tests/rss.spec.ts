@@ -145,14 +145,6 @@ test("rss feed excludes DRAFT posts", async ({ page }) => {
   const content = await response.text();
 
   expect(content.toUpperCase()).not.toContain("DRAFT");
-
-  const titleMatches = content.match(/<title>(.*?)<\/title>/g);
-  if (titleMatches) {
-    for (const titleMatch of titleMatches) {
-      const title = titleMatch.replace(/<\/?title>/g, "");
-      expect(title.toUpperCase()).not.toContain("DRAFT");
-    }
-  }
 });
 
 test("RSS feed items have required elements", async ({ page }) => {
