@@ -43,7 +43,10 @@ test("homepage has proper OpenGraph meta tags", async ({ page }) => {
   );
 
   const ogImage = page.locator('meta[property="og:image"]');
-  await expect(ogImage).toHaveAttribute("content", "/icons/me5.jpg");
+  await expect(ogImage).toHaveAttribute(
+    "content",
+    "https://jonathanbell.github.io/icons/me5.jpg",
+  );
 
   const ogImageAlt = page.locator('meta[property="og:image:alt"]');
   await expect(ogImageAlt).toHaveAttribute(

@@ -25,6 +25,7 @@ if (frontmatter?.title && frontmatter?.description) {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL("/icons/me5.jpg", Astro.site).toString();
 const isCv = Astro.url.pathname.startsWith("/cv");
 ---
 
@@ -48,7 +49,7 @@ const isCv = Astro.url.pathname.startsWith("/cv");
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="article" />
-    <meta property="og:image" content="/icons/me5.jpg" />
+    <meta property="og:image" content={ogImage} />
     <meta
       property="og:image:alt"
       content="A silhouetted Jonathan Bell sits upon a twisted piece of metal that appears to be part of an old bridge"
