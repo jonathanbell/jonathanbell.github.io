@@ -56,6 +56,7 @@ const firstName = fullName.split(" ")[0];
     & > summary {
       cursor: pointer;
       padding-left: 1rem;
+      padding-bottom: 0.125rem; /* Keeps the tap target over 24px. */
       list-style: none;
       font-family: "Ubuntu Sans", system-ui, sans-serif;
       font-size: 1.18rem;
@@ -111,6 +112,7 @@ const firstName = fullName.split(" ")[0];
       @media (min-width: 480px) {
         font-size: 1.75rem;
         padding-left: 1.25rem;
+        padding-bottom: 0;
         line-height: initial;
 
         &::before {

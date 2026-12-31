@@ -94,6 +94,13 @@ test("interactive elements have focus indicators", async ({ page }) => {
   }
 });
 
+test("pages have one main landmark", async ({ page }) => {
+  for (const path of ["/", "/blog", "/cv", "/links"]) {
+    await page.goto(path);
+    await expect(page.getByRole("main")).toHaveCount(1);
+  }
+});
+
 test("images have proper alt text", async ({ page }) => {
   const pages = ["/", "/cv", "/blog", "/links"];
 

@@ -72,13 +72,15 @@ const isCv = Astro.url.pathname.startsWith("/cv");
   </head>
   <body>
     <SiteHeader />
-    <article
-      class="content"
-      id="main"
-      style={isCv ? "margin-bottom: 2rem" : undefined}
-    >
-      <slot />
-    </article>
+    <main>
+      <article
+        class="content"
+        id="main"
+        style={isCv ? "margin-bottom: 2rem" : undefined}
+      >
+        <slot />
+      </article>
+    </main>
     {!isCv && <SiteFooter />}
     <script>
       document.addEventListener("DOMContentLoaded", () => {
